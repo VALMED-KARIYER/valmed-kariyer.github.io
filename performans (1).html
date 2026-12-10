@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Valmed Performans Formu</title>
+<style>
+/* VOICE: sakin, resmi bir şirket formu; Valmed İK paneliyle aynı lacivert.
+   IDEA: kâğıt değerlendirme formu; tek sütun, bölüm bölüm.
+   PICTURE: formun kendisi; üstte canlı puan şeridi.
+   COLOUR and TYPE: lacivert #2d4f8b, açık zemin, Segoe UI / sistem yazısı.
+   LAYOUT: 760px tek sütun, telefonda tam genişlik, büyük dokunma alanları. */
+:root{--bg:#f3f5f7;--card:#fff;--ink:#1c2632;--muted:#5f6c7a;--line:#dfe4ea;--brand:#2d4f8b;--brand2:#e8eef8;--warn:#9a6212;--warnbg:#fdf3e1;--bad:#b3362a;--badbg:#fbe9e7;--ok:#2b7a51;--okbg:#e6f4ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:18px max(4vw,16px)}
+header .co{font-size:13px;opacity:.85}header h1{margin:2px 0 0;font-size:clamp(22px,4vw,30px);line-height:1.15}
+main{max-width:760px;margin:0 auto;padding:16px max(3vw,12px) 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 4px;color:var(--brand)}
+.hint{font-size:13px;color:var(--muted)}
+.info{background:var(--brand2);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.warn{background:var(--warnbg);color:#5e3c08}
+label.l{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #c9d1da;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #9db6e0;outline-offset:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.crit{border-top:1px solid var(--line);padding:14px 0}
+.crit:first-of-type{border-top:0}
+.crit b{display:block}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.sc button{min-height:46px;border:1px solid #c9d1da;background:#fff;border-radius:8px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.sc button small{display:block;font-size:10.5px;font-weight:400;color:var(--muted);line-height:1.15}
+.sc button.on{background:var(--brand);color:#fff;border-color:var(--brand)}.sc button.on small{color:#dbe5f6}
+.crit input{margin-top:8px}
+.need{border-color:var(--bad)!important}
+.miss{background:var(--badbg);border-radius:8px}
+.beh{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-top:6px}
+.beh div{border-radius:8px;padding:8px 10px}.beh .y{background:var(--okbg)}.beh .n{background:var(--badbg)}
+.goal{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;border:1px solid #c9d1da;background:#fff;border-radius:8px;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.s{min-height:36px;padding:5px 12px;font-size:14px}.btn.d{color:var(--bad)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 0}.chk input{width:20px;height:20px}
+.trs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 12px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px max(3vw,12px);display:flex;gap:14px;flex-wrap:wrap;font-size:14px;justify-content:center}
+.bar b{color:var(--brand)}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;background:var(--brand2);color:var(--brand)}
+.ok{background:var(--okbg);color:var(--ok)}.wn{background:var(--warnbg);color:var(--warn)}.bd{background:var(--badbg);color:var(--bad)}
+.code{font-family:Consolas,monospace;font-size:12px;word-break:break-all;background:#f7f9fb;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:160px;overflow:auto}
+.big{font-size:20px;font-weight:700}
+.errs{color:var(--bad);font-size:14px;margin:8px 0 0;padding-left:20px}
+.radio{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-top:6px;cursor:pointer;font-size:15px}
+.radio input{width:20px;height:20px;margin-top:2px;flex:none}
+.hd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.lang{display:flex;border:1px solid rgba(255,255,255,.55);border-radius:8px;overflow:hidden;flex:none}
+.lang button{min-height:38px;min-width:48px;border:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:4px 10px}
+.lang button.on{background:#fff;color:var(--brand)}
+@media(max-width:560px){.beh{grid-template-columns:1fr}.sc button small{display:none}}
+@media print{header,.bar,.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}.sc button{min-height:28px}main{padding:0}}
+</style>
+</head>
+<body>
+<header><div class="hd"><div><div class="co" id="co">Valmed Pharma · İnsan Kaynakları</div><h1 id="title">Performans Değerlendirme Formu</h1></div><div class="lang" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div></div></header>
+<div class="bar" id="bar" style="display:none"></div>
+<main id="app"><div class="card">Form yükleniyor… / Loading…</div></main>
+
+<script>
+{
+/* ===== Valmed İK ile aynı sabitler (değiştirirken iki dosyada birlikte değiştirin) ===== */
+const SCALE=[[1,'Çok altında'],[2,'Altında'],[3,'Karşılıyor'],[4,'Üzerinde'],[5,'Çok üzerinde']];
+const KINDS={'2ay':'2. Ay — Deneme Süresi Değerlendirmesi','6ay':'6. Ay Değerlendirmesi','donem':'Dönemsel Performans Değerlendirmesi'};
+const CR2={
+ ortak:[['İşe ve Ekibe Uyum','Şirket kurallarına, çalışma düzenine ve ekibe uyum sağladı mı?'],['Öğrenme Hızı','Görevini ve talimatları beklenen sürede öğrendi mi?'],['İş Kalitesi ve Dikkat','İşini özenli ve hatasız yapıyor mu?'],['Devam ve Dakiklik','İşe zamanında geliyor, mazeretsiz devamsızlık yapmıyor mu?'],['İletişim ve İş Birliği','Amiri ve iş arkadaşlarıyla sağlıklı iletişim kuruyor mu?'],['Sorumluluk','Verilen işi takip edip tamamlıyor, hatasını sahipleniyor mu?']],
+ mavi:[['Hijyen ve GMP Kurallarına Uyum','Kıyafet, el hijyeni ve üretim alanı kurallarına uyuyor mu?'],['İş Güvenliği (KKD)','Kişisel koruyucu donanımı kullanıyor, güvenli çalışıyor mu?'],['İş Hızı ve Verimlilik','Hat / depo temposuna ayak uyduruyor mu?']],
+ beyaz:[['İş Planlama ve Takip','İşlerini planlıyor, termine uyuyor mu?'],['Mesleki Bilgi ve Uygulama','Pozisyonun gerektirdiği bilgiyi işe yansıtabiliyor mu?']]};
+const CRC={
+ ortak:[['İletişim','Bilgiyi açık, zamanında ve doğru kişiye aktarır.'],['Takım Çalışması','Ekibin hedefi için iş birliği yapar, destek verir.'],['Sorumluluk ve Güvenilirlik','Üstlendiği işi takip eder, söz verdiğini yapar.'],['Problem Çözme','Sorunun kaynağını bulur, çözüm önerir ve uygular.'],['Öğrenme ve Gelişime Açıklık','Geri bildirimi kabul eder, yeni bilgi ve yöntemleri öğrenir.'],['İş Kalitesi','İşini standartlara uygun, eksiksiz ve özenli yapar.']],
+ beyaz:[['Planlama ve Organizasyon','İşlerini önceliklendirir, terminlere uyar.'],['Analitik Düşünme ve Karar Verme','Veriye dayanarak değerlendirme yapar ve karar verir.'],['Mesleki / Teknik Bilgi','Alanındaki bilgi, mevzuat ve araçlara hâkimdir.'],['Sonuç Odaklılık','Hedeflere ulaşmak için ısrarla çalışır, sonuç üretir.'],['İnisiyatif ve Proaktiflik','Söylenmesini beklemeden iyileştirme fırsatlarını görür.']],
+ mavi:[['Hijyen ve GMP Uyumu','Hijyen, kıyafet ve GMP kurallarına eksiksiz uyar.'],['İş Sağlığı ve Güvenliği','KKD kullanır, riskleri fark eder ve bildirir.'],['Talimata ve Prosedüre Uyum','Talimat ve prosedürleri birebir uygular, kayıt tutar.'],['Verimlilik ve İş Hızı','Hedeflenen üretim / sevkiyat temposunu tutturur.'],['Makine / Ekipman Kullanımı','Makine ve ekipmanı doğru, özenli ve güvenli kullanır.'],['Devamlılık ve Disiplin','Devamsızlık yapmaz, mesai ve mola düzenine uyar.']],
+ yon:[['Ekip Yönetimi ve Geliştirme','Ekibini yönlendirir, geri bildirim verir, geliştirir.'],['Delegasyon ve Takip','İşi doğru kişiye verir, sonucunu takip eder.']]};
+const CREDO_P=[['Tavizsiz Kalite ve Formülasyon Bütünlüğü','Prosedüre ve GMP\'ye uyar; doğru dokümante eder; hata ve sapmaları derhal bildirir.','Zaman kazanmak için adım atlar; hatayı saklar veya bildirmeyi geciktirir.'],
+ ['İnsan Odaklı Empati','İş arkadaşlarını destekler; müşteri şikâyetlerini ciddiye alır; saygılı iletişim kurar.','Saygısız davranır; iş arkadaşlarının güvenliğini veya şikâyetlerini önemsemez.'],
+ ['Bilimsel Çeviklik ve Çözüm Odaklılık','Kararlarını veriye dayandırır; sorun değil çözüm getirir; hızlı öğrenir ve uyum sağlar.','Bahane üretir; değişime direnir; veriye bakmadan karar verir.'],
+ ['Sorumlu Sahiplenme','Sözünü ve terminleri tutar; işleri sonuna kadar takip eder; sonuçların sahibi olur.','Suçu başkalarına atar; işleri yarım bırakır; karşılayamayacağı sözler verir.']];
+const TRAININGS=['İş Sağlığı ve Güvenliği','GMP / Hijyen','Mesleki / Teknik Eğitim','Makine / Ekipman Kullanımı','Bilgisayar / Excel','İletişim ve Takım Çalışması','Zaman Yönetimi ve Planlama','Liderlik / Yöneticilik','Yabancı Dil','Gıda / Takviye Edici Gıda Mevzuatı'];
+const DECISIONS={
+ '2ay':['Deneme süresini başarıyla tamamladı — devam','Devam — gelişim planı uygulanacak','İş sözleşmesinin deneme süresi içinde sona erdirilmesi önerilir'],
+ '6ay':['Beklentileri karşılıyor — devam','Devam — gelişim planı ile','Performans iyileştirme planı (PİP) başlatılmalı'],
+ 'donem':['Üst rol / terfi için değerlendirilebilir','Mevcut rolde devam','Gelişim planı ile devam','Performans iyileştirme planı (PİP) başlatılmalı']};
+const QS=[['iyi','Bu dönemde en iyi yaptığım iş / en çok gurur duyduğum şey'],['zor','Zorlandığım konu, ihtiyaç duyduğum destek veya eğitim'],['beklenti','Yöneticimden ve şirketten beklentim, önerim']];
+const DEPTS=['Üretim','Depo','Kalite','Ruhsatlandırma','Finans/Muhasebe','Satın Alma','İş Geliştirme/Pazarlama','Satış (İhracat)','Lojistik','İnsan Kaynakları','Yönetim'];
+
+/* ===== İngilizce (EN) — yalnızca ekranda görünen metin. Kayıt ve kod Türkçe anahtarlarla kalır, Valmed İK aynen içe aktarır. ===== */
+const EN={
+ 'Çok altında':'Far below','Altında':'Below','Karşılıyor':'Meets','Üzerinde':'Above','Çok üzerinde':'Far above',
+ '2. Ay — Deneme Süresi Değerlendirmesi':'Month 2 — Probation Review','6. Ay Değerlendirmesi':'Month 6 Review','Dönemsel Performans Değerlendirmesi':'Periodic Performance Review',
+ 'İşe ve Ekibe Uyum':'Fit with the Job and Team','Şirket kurallarına, çalışma düzenine ve ekibe uyum sağladı mı?':'Adapts to company rules, working routines and the team.',
+ 'Öğrenme Hızı':'Speed of Learning','Görevini ve talimatları beklenen sürede öğrendi mi?':'Learns the job and instructions within the expected time.',
+ 'İş Kalitesi ve Dikkat':'Work Quality and Attention','İşini özenli ve hatasız yapıyor mu?':'Does the work carefully and without errors.',
+ 'Devam ve Dakiklik':'Attendance and Punctuality','İşe zamanında geliyor, mazeretsiz devamsızlık yapmıyor mu?':'Arrives on time; no unexcused absences.',
+ 'İletişim ve İş Birliği':'Communication and Cooperation','Amiri ve iş arkadaşlarıyla sağlıklı iletişim kuruyor mu?':'Communicates well with the supervisor and colleagues.',
+ 'Sorumluluk':'Responsibility','Verilen işi takip edip tamamlıyor, hatasını sahipleniyor mu?':'Follows assigned work through to completion and owns mistakes.',
+ 'Hijyen ve GMP Kurallarına Uyum':'Compliance with Hygiene and GMP Rules','Kıyafet, el hijyeni ve üretim alanı kurallarına uyuyor mu?':'Follows clothing, hand hygiene and production area rules.',
+ 'İş Güvenliği (KKD)':'Occupational Safety (PPE)','Kişisel koruyucu donanımı kullanıyor, güvenli çalışıyor mu?':'Uses personal protective equipment and works safely.',
+ 'İş Hızı ve Verimlilik':'Work Pace and Productivity','Hat / depo temposuna ayak uyduruyor mu?':'Keeps up with the line / warehouse pace.',
+ 'İş Planlama ve Takip':'Work Planning and Follow-up','İşlerini planlıyor, termine uyuyor mu?':'Plans the work and meets deadlines.',
+ 'Mesleki Bilgi ve Uygulama':'Professional Knowledge and Application','Pozisyonun gerektirdiği bilgiyi işe yansıtabiliyor mu?':'Applies the knowledge the position requires.',
+ 'İletişim':'Communication','Bilgiyi açık, zamanında ve doğru kişiye aktarır.':'Shares information clearly, on time and with the right people.',
+ 'Takım Çalışması':'Teamwork','Ekibin hedefi için iş birliği yapar, destek verir.':'Cooperates and supports others toward the team’s goal.',
+ 'Sorumluluk ve Güvenilirlik':'Responsibility and Reliability','Üstlendiği işi takip eder, söz verdiğini yapar.':'Follows through on tasks and keeps promises.',
+ 'Problem Çözme':'Problem Solving','Sorunun kaynağını bulur, çözüm önerir ve uygular.':'Finds the root cause, proposes and implements solutions.',
+ 'Öğrenme ve Gelişime Açıklık':'Openness to Learning and Development','Geri bildirimi kabul eder, yeni bilgi ve yöntemleri öğrenir.':'Accepts feedback and learns new knowledge and methods.',
+ 'İş Kalitesi':'Work Quality','İşini standartlara uygun, eksiksiz ve özenli yapar.':'Does the work completely and carefully, to standard.',
+ 'Planlama ve Organizasyon':'Planning and Organization','İşlerini önceliklendirir, terminlere uyar.':'Prioritizes work and meets deadlines.',
+ 'Analitik Düşünme ve Karar Verme':'Analytical Thinking and Decision-Making','Veriye dayanarak değerlendirme yapar ve karar verir.':'Evaluates and decides based on data.',
+ 'Mesleki / Teknik Bilgi':'Professional / Technical Knowledge','Alanındaki bilgi, mevzuat ve araçlara hâkimdir.':'Masters the knowledge, regulations and tools of the field.',
+ 'Sonuç Odaklılık':'Results Orientation','Hedeflere ulaşmak için ısrarla çalışır, sonuç üretir.':'Works persistently toward goals and delivers results.',
+ 'İnisiyatif ve Proaktiflik':'Initiative and Proactivity','Söylenmesini beklemeden iyileştirme fırsatlarını görür.':'Spots improvement opportunities without being told.',
+ 'Hijyen ve GMP Uyumu':'Hygiene and GMP Compliance','Hijyen, kıyafet ve GMP kurallarına eksiksiz uyar.':'Fully complies with hygiene, clothing and GMP rules.',
+ 'İş Sağlığı ve Güvenliği':'Occupational Health and Safety','KKD kullanır, riskleri fark eder ve bildirir.':'Uses PPE; notices and reports risks.',
+ 'Talimata ve Prosedüre Uyum':'Compliance with Instructions and Procedures','Talimat ve prosedürleri birebir uygular, kayıt tutar.':'Applies instructions and procedures exactly and keeps records.',
+ 'Verimlilik ve İş Hızı':'Productivity and Work Pace','Hedeflenen üretim / sevkiyat temposunu tutturur.':'Keeps the target production / shipment pace.',
+ 'Makine / Ekipman Kullanımı':'Machine / Equipment Use','Makine ve ekipmanı doğru, özenli ve güvenli kullanır.':'Uses machines and equipment correctly, carefully and safely.',
+ 'Devamlılık ve Disiplin':'Attendance and Discipline','Devamsızlık yapmaz, mesai ve mola düzenine uyar.':'No absenteeism; follows working hours and break rules.',
+ 'Ekip Yönetimi ve Geliştirme':'Team Management and Development','Ekibini yönlendirir, geri bildirim verir, geliştirir.':'Guides the team, gives feedback and develops people.',
+ 'Delegasyon ve Takip':'Delegation and Follow-up','İşi doğru kişiye verir, sonucunu takip eder.':'Assigns work to the right person and follows up on results.',
+ 'Tavizsiz Kalite ve Formülasyon Bütünlüğü':'Uncompromising Quality and Formulation Integrity',
+ 'Prosedüre ve GMP\'ye uyar; doğru dokümante eder; hata ve sapmaları derhal bildirir.':'Follows procedures and GMP; documents correctly; reports errors and deviations immediately.',
+ 'Zaman kazanmak için adım atlar; hatayı saklar veya bildirmeyi geciktirir.':'Skips steps to save time; hides errors or delays reporting them.',
+ 'İnsan Odaklı Empati':'People-Centred Empathy',
+ 'İş arkadaşlarını destekler; müşteri şikâyetlerini ciddiye alır; saygılı iletişim kurar.':'Supports colleagues; takes customer complaints seriously; communicates respectfully.',
+ 'Saygısız davranır; iş arkadaşlarının güvenliğini veya şikâyetlerini önemsemez.':'Behaves disrespectfully; ignores colleagues’ safety or complaints.',
+ 'Bilimsel Çeviklik ve Çözüm Odaklılık':'Scientific Agility and Solution Focus',
+ 'Kararlarını veriye dayandırır; sorun değil çözüm getirir; hızlı öğrenir ve uyum sağlar.':'Bases decisions on data; brings solutions, not problems; learns and adapts quickly.',
+ 'Bahane üretir; değişime direnir; veriye bakmadan karar verir.':'Makes excuses; resists change; decides without looking at data.',
+ 'Sorumlu Sahiplenme':'Responsible Ownership',
+ 'Sözünü ve terminleri tutar; işleri sonuna kadar takip eder; sonuçların sahibi olur.':'Keeps promises and deadlines; follows tasks through to the end; owns the results.',
+ 'Suçu başkalarına atar; işleri yarım bırakır; karşılayamayacağı sözler verir.':'Blames others; leaves work unfinished; makes promises they cannot keep.',
+ 'GMP / Hijyen':'GMP / Hygiene','Mesleki / Teknik Eğitim':'Professional / Technical Training','Bilgisayar / Excel':'Computer / Excel','İletişim ve Takım Çalışması':'Communication and Teamwork',
+ 'Zaman Yönetimi ve Planlama':'Time Management and Planning','Liderlik / Yöneticilik':'Leadership / Management','Yabancı Dil':'Foreign Language','Gıda / Takviye Edici Gıda Mevzuatı':'Food / Food Supplement Regulations',
+ 'Deneme süresini başarıyla tamamladı — devam':'Successfully completed probation — continue','Devam — gelişim planı uygulanacak':'Continue — a development plan will be applied',
+ 'İş sözleşmesinin deneme süresi içinde sona erdirilmesi önerilir':'Recommend ending the employment contract within the probation period',
+ 'Beklentileri karşılıyor — devam':'Meets expectations — continue','Devam — gelişim planı ile':'Continue — with a development plan','Performans iyileştirme planı (PİP) başlatılmalı':'Start a Performance Improvement Plan (PIP)',
+ 'Üst rol / terfi için değerlendirilebilir':'Can be considered for a higher role / promotion','Mevcut rolde devam':'Continue in current role','Gelişim planı ile devam':'Continue with a development plan',
+ 'Bu dönemde en iyi yaptığım iş / en çok gurur duyduğum şey':'The work I did best / am most proud of this period','Zorlandığım konu, ihtiyaç duyduğum destek veya eğitim':'Where I struggled; support or training I need','Yöneticimden ve şirketten beklentim, önerim':'What I expect from my manager and the company; my suggestions',
+ 'Üretim':'Production','Depo':'Warehouse','Kalite':'Quality','Ruhsatlandırma':'Regulatory Affairs','Finans/Muhasebe':'Finance/Accounting','Satın Alma':'Purchasing','İş Geliştirme/Pazarlama':'Business Development/Marketing','Satış (İhracat)':'Sales (Export)','Lojistik':'Logistics','İnsan Kaynakları':'Human Resources','Yönetim':'Management','İnsan Kaynakları Departmanı':'Human Resources Department',
+ 'Üstün performans':'Outstanding performance','Beklentinin üzerinde':'Above expectations','Beklentiyi karşılıyor':'Meets expectations','Gelişim gerekli':'Needs development','Yetersiz':'Insufficient'};
+const MON={'Ocak':'January','Şubat':'February','Mart':'March','Nisan':'April','Mayıs':'May','Haziran':'June','Temmuz':'July','Ağustos':'August','Eylül':'September','Ekim':'October','Kasım':'November','Aralık':'December'};
+let LANG='tr';
+const tx=s=>LANG==='en'&&s!=null&&EN[s]?EN[s]:s;
+const T=(tr,en)=>LANG==='en'?en:tr;
+const pl=s=>LANG!=='en'||!s?s:EN[s]||String(s).replace(/(\d)\. Dönem/g,'Period $1').replace(/ · değerlendirme /g,' · review in ').replace(/Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık/g,m=>MON[m]);
+
+/* ===== Yardımcılar ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const fmt=d=>d?d.split('-').reverse().join('.'):'-';
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const f2=x=>x==null?'–':LANG==='en'?x.toFixed(2):x.toFixed(2).replace('.',',');
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+function band(x){if(x==null)return null;return x>=4.5?['Üstün performans','ok']:x>=3.5?['Beklentinin üzerinde','ok']:x>=2.5?['Beklentiyi karşılıyor','']:x>=1.5?['Gelişim gerekli','wn']:['Yetersiz','bd']}
+
+/* ===== Linkten gelen bilgi ===== */
+let L=null;
+try{const m=location.hash.match(/v=([A-Za-z0-9_-]+)/);if(m)L=dec(m[1])}catch(e){L=null}
+if(!L){const q=new URLSearchParams(location.search);L={r:q.get('r')==='y'?'y':'o',k:q.get('k')||'donem',p:q.get('p')||'',pl:q.get('pl')||'',y:q.get('y')||''}}
+L.e=L.e||null;L.w=L.w||[60,30,30];L.k=KINDS[L.k]?L.k:'donem';
+const SELF=L.r!=='y';
+{const q=new URLSearchParams(location.search).get('lang');let st=null;try{st=localStorage.getItem('valmed_perf_form_dil')}catch(e){}
+ LANG=(q==='en'||q==='tr')?q:(st==='en'||st==='tr')?st:L.lg==='en'?'en':'tr'}
+function setLang(x){LANG=x==='en'?'en':'tr';try{localStorage.setItem('valmed_perf_form_dil',LANG)}catch(e){}render()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+function chrome(){document.documentElement.lang=LANG;document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===LANG);b.setAttribute('aria-pressed',b.dataset.lang===LANG)});
+ $('#co').textContent='Valmed Pharma · '+T('İnsan Kaynakları','Human Resources');document.title=T('Valmed Performans Formu','Valmed Performance Form')}
+const DKEY='valmed_perf_form_taslak_'+(location.hash||location.search||'genel').slice(-60);
+
+/* ===== Form durumu ===== */
+let F={who:{n:L.e?L.e.n:'',t:L.e?L.e.t:'',d:L.e?L.e.d:'',y:L.e?L.e.y:(L.y||'')},ev:L.ev||'',date:today(),scores:{},comments:{},credoScores:{},credoComments:{},
+ goals:(L.g||[]).map(g=>({text:g.text||'',measure:g.measure||'',weight:g.weight||'',result:'',score:''})),nextGoals:[],strengths:'',improve:'',trainings:[],trainingOther:'',decision:'',answers:{},done:false};
+try{const d=JSON.parse(localStorage.getItem(DKEY));if(d&&d.who)F=Object.assign(F,d,{done:false})}catch(e){}
+const saveDraft=()=>{try{localStorage.setItem(DKEY,JSON.stringify(F))}catch(e){}};
+const type=()=>F.who.y==='mavi'?'mavi':F.who.y==='beyaz'?'beyaz':'';
+const SHORT=()=>SELF&&type()==='mavi';
+function crit(){const t=type();if(!t)return[];if(L.k==='2ay')return[...CR2.ortak,...CR2[t]];return[...CRC.ortak,...CRC[t],...(L.e&&L.e.m?CRC.yon:[])]}
+const hasGoals=()=>L.k!=='2ay'&&!SHORT();
+
+function compute(){const sc=Object.values(F.scores).map(Number).filter(Boolean),comp=avg(sc);
+ const cv=Object.values(F.credoScores).map(Number).filter(Boolean),cr=avg(cv);let goal=null;
+ if(hasGoals()){const gs=F.goals.filter(g=>+g.score);if(gs.length){const W=gs.reduce((a,g)=>a+(+g.weight||0),0);goal=W?gs.reduce((a,g)=>a+(+g.weight||0)*+g.score,0)/W:avg(gs.map(g=>+g.score))}}
+ const wG=(type()==='mavi'?L.w[1]:L.w[0])/100,wC=L.w[2]/100;
+ const base=goal!=null&&comp!=null?goal*wG+comp*(1-wG):goal!=null?goal:comp;
+ let total=base!=null&&cr!=null?base*(1-wC)+cr*wC:base!=null?base:cr,capped=false;
+ if(total!=null&&total>=4.5&&cv.some(x=>x<=2)){total=4.49;capped=true}
+ return{comp,goal,credoAvg:cr,total,capped}}
+
+/* ===== Çizim ===== */
+const scBtns=(grp,name,val)=>`<div class="sc" role="radiogroup" aria-label="${esc(tx(name))}">${SCALE.map(([n,l])=>`<button type="button" class="${+val===n?'on':''}" data-g="${grp}" data-n="${esc(name)}" data-v="${n}" aria-pressed="${+val===n}">${n}<small>${tx(l)}</small></button>`).join('')}</div>`;
+function render(){
+ chrome();if(F.done)return renderDone();
+ const k=L.k,t=type(),C=crit(),locked=!!L.e;
+ $('#title').textContent=LANG==='en'?(SELF?'Self-Assessment — ':'')+tx(KINDS[k]):(SELF?'Öz Değerlendirme — ':'')+KINDS[k].replace(' Değerlendirmesi','');
+ let h='';
+ h+=LANG==='en'?`<div class="info">${SELF?`This form is for you to assess <b>yourself</b>. Your answers go directly to Human Resources, not to your supervisor. They will be discussed together with your manager's assessment in the review meeting. There are no right or wrong answers; being honest helps you most.`:`You are filling in this form for <b>${esc(F.who.n||'your employee')}</b>. For every item you rate 1 or 5, write a short, concrete example. When you finish, send the code shown to HR.`}
+ <div class="hint" style="margin-top:6px">This page does not send any data to a server. An unfinished form is saved on this device so you can continue later. You can write your comments in English.</div></div>`:`<div class="info">${SELF?`Bu form <b>sizin kendinizi</b> değerlendirmeniz içindir. Cevaplarınızı doğrudan İnsan Kaynakları görür, amirinize gönderilmez. Değerlendirme görüşmesinde yöneticinizin değerlendirmesiyle birlikte konuşulur. Doğru ya da yanlış cevap yoktur; dürüst olmanız en çok sizin işinize yarar.`:`Bu formu <b>${esc(F.who.n||'çalışanınız')}</b> için siz dolduruyorsunuz. 1 veya 5 verdiğiniz her madde için kısa, somut bir örnek yazın. Bitirince çıkan kodu İK'ya gönderin.`}
+ <div class="hint" style="margin-top:6px">Bu sayfa bilgileri hiçbir sunucuya göndermez. Yarım kalan form bu cihazda saklanır, sonra devam edebilirsiniz.</div></div>`;
+ if(k==='2ay'&&!SELF)h+=T(`<div class="info warn"><b>Deneme süresi:</b> en fazla 2 aydır (4857 s. İş Kanunu md. 15).${L.due?` Bitiş tarihi: <b>${fmt(L.due)}</b>.`:''} Sözleşmeyi sona erdirme önerisi varsa formu bu tarihten önce İK'ya ulaştırın.</div>`,`<div class="info warn"><b>Probation period:</b> maximum 2 months (Turkish Labour Law No. 4857, Art. 15).${L.due?` End date: <b>${fmt(L.due)}</b>.`:''} If you recommend ending the contract, send this form to HR before that date.</div>`);
+ h+=`<div class="card"><h2>${T('Bilgiler','Details')}</h2><div class="grid2">
+  <div><label class="l" for="w_n">${SELF?T('Adınız Soyadınız','Your full name'):T('Çalışan','Employee')}</label><input id="w_n" value="${esc(F.who.n)}" ${locked?'disabled':''} autocomplete="name"></div>
+  <div><label class="l" for="w_t">${T('Görev / Unvan','Position / Title')}</label><input id="w_t" value="${esc(F.who.t)}" ${locked?'disabled':''}></div>
+  <div><label class="l" for="w_d">${T('Departman','Department')}</label><select id="w_d" ${locked?'disabled':''}><option value=""></option>${[...new Set([...DEPTS,F.who.d].filter(Boolean))].map(d=>`<option value="${esc(d)}" ${d===F.who.d?'selected':''}>${esc(tx(d))}</option>`).join('')}</select></div>
+  <div><label class="l" for="w_y">${T('Çalışma alanı','Work area')}</label><select id="w_y" ${locked?'disabled':''}><option value=""></option><option value="mavi" ${t==='mavi'?'selected':''}>${T('Üretim / Depo (sahada)','Production / Warehouse (on site)')}</option><option value="beyaz" ${t==='beyaz'?'selected':''}>${T('Ofis / Laboratuvar','Office / Laboratory')}</option></select></div>
+  ${SELF?'':`<div><label class="l" for="w_ev">${T('Değerlendiren yönetici','Evaluating manager')}</label><input id="w_ev" value="${esc(F.ev)}"></div>`}
+  <div><label class="l">${T('Dönem','Period')}</label><input value="${esc(pl(L.pl||KINDS[k]))}" disabled></div></div></div>`;
+ if(!t){h+=`<div class="card hint">${T('Devam etmek için çalışma alanını seçin.','Select the work area to continue.')}</div>`;$('#app').innerHTML=h;bind();bar();return}
+ if(!SHORT()){
+  h+=`<div class="card"><h2>${k==='2ay'?T('A. Değerlendirme kriterleri','A. Assessment criteria'):T('A. Yetkinlikler','A. Competencies')}</h2><div class="hint">${T('1: Beklentinin çok altında · 2: Altında · 3: Karşılıyor · 4: Üzerinde · 5: Çok üzerinde','1: Far below expectations · 2: Below · 3: Meets · 4: Above · 5: Far above')}</div>
+  ${C.map(([n,q])=>`<div class="crit" id="c_${esc(n)}"><b>${esc(tx(n))}</b><div class="hint">${esc(LANG==='en'?tx(q):SELF?q.replace(/ mı\?$/,'?'):q)}</div>${scBtns('s',n,F.scores[n])}<input data-c="s" data-n="${esc(n)}" placeholder="${SELF?T('İsterseniz kısa bir örnek yazın','Optionally write a short example'):T('Somut örnek / gözlem','Concrete example / observation')}" value="${esc(F.comments[n])}"></div>`).join('')}</div>`}
+ h+=`<div class="card"><h2>${SHORT()?'A':'B'}. ${T('Credo değerleri','Credo values')}</h2><div class="hint">${SELF?T('Her değeri iş yerindeki davranışlarınızı düşünerek puanlayın.','Rate each value by thinking about your behaviour at work.'):T(`Genel puanın %${L.w[2]}'i. Herhangi bir değerden 1–2 alan çalışan "Üstün performans" seviyesine çıkamaz.`,`${L.w[2]}% of the overall score. An employee who gets 1–2 on any value cannot reach "Outstanding performance".`)}</div>
+  ${CREDO_P.map(([n,y,no])=>`<div class="crit" id="r_${esc(n)}"><b>${esc(tx(n))}</b><div class="beh"><div class="y">✔ ${esc(tx(y))}</div><div class="n">✖ ${esc(tx(no))}</div></div>${scBtns('c',n,F.credoScores[n])}<input data-c="c" data-n="${esc(n)}" placeholder="${SELF?T('İsterseniz kısa bir örnek yazın','Optionally write a short example'):T('Somut örnek (1 veya 5 verdiyseniz zorunlu)','Concrete example (required if you rate 1 or 5)')}" value="${esc(F.credoComments[n])}"></div>`).join('')}</div>`;
+ if(hasGoals()&&(!SELF||F.goals.length))h+=`<div class="card"><h2>C. ${k==='6ay'?T('İlk 6 ayın hedefleri / beklentileri','Goals / expectations for the first 6 months'):T('Dönem hedefleri','Period goals')}</h2><div class="hint">${SELF?T('Her hedefte ne kadar ilerlediğinizi yazın ve puanlayın.','Write how far you progressed on each goal and rate it.'):T(`Hedef puanı, sonuç puanının %${type()==='mavi'?L.w[1]:L.w[0]}'i. Ağırlıkların toplamı 100 olmalı. Hedef yoksa boş bırakın.`,`The goal score is ${type()==='mavi'?L.w[1]:L.w[0]}% of the results score. Weights must add up to 100. Leave empty if there are no goals.`)}</div><div id="goals">${goalsHtml('goals')}</div></div>`;
+ if(SELF){
+  h+=`<div class="card"><h2>${SHORT()?'B':hasGoals()&&F.goals.length?'D':'C'}. ${T('Kendi sözlerinizle','In your own words')}</h2>${QS.map(([key,q],i)=>`<label class="l" for="q_${key}">${esc(tx(q))}${i===0?' *':''}</label><textarea id="q_${key}" data-q="${key}">${esc(F.answers[key])}</textarea>`).join('')}</div>`;
+ }else{
+  const sec=hasGoals()?'D':'C';
+  h+=`<div class="card"><h2>${sec}. ${T('Genel değerlendirme','Overall assessment')}</h2>
+  <label class="l" for="v_st">${T('Güçlü yönleri','Strengths')}</label><textarea id="v_st">${esc(F.strengths)}</textarea>
+  <label class="l" for="v_im">${T('Gelişim alanları','Areas for development')}</label><textarea id="v_im">${esc(F.improve)}</textarea>
+  <label class="l">${T('Eğitim / gelişim ihtiyacı','Training / development needs')}</label><div class="trs">${TRAININGS.map((x,i)=>`<label class="chk"><input type="checkbox" data-tr="${i}" ${F.trainings.includes(x)?'checked':''}> ${esc(tx(x))}</label>`).join('')}</div>
+  <input id="v_to" placeholder="${T('Diğer eğitim ihtiyacı','Other training need')}" value="${esc(F.trainingOther)}" style="margin-top:6px">
+  ${k!=='2ay'?`<label class="l">${T('Gelecek dönem hedefleri','Goals for next period')}</label><div class="hint">${T('Bir sonraki dönemsel değerlendirmeye otomatik aktarılır.','Carried over automatically to the next periodic review.')}</div><div id="nextGoals">${goalsHtml('nextGoals')}</div>`:''}
+  <label class="l">${T('Karar / öneri','Decision / recommendation')} *</label>${DECISIONS[k].map((d,i)=>`<label class="radio"><input type="radio" name="dc" value="${esc(d)}" ${F.decision===d?'checked':''}> ${esc(tx(d))}</label>`).join('')}</div>`}
+ h+=`<div class="card noprint"><div class="row"><button class="btn p" id="finish">${T('Formu bitir ve kodu oluştur','Finish form and create code')}</button><button class="btn" id="print">${T('Yazdır','Print')}</button></div><ul class="errs" id="errs"></ul></div>`;
+ $('#app').innerHTML=h;bind();bar()}
+function goalsHtml(key){const res=key==='goals',arr=F[key];
+ return arr.map((g,i)=>`<div class="goal"><div class="grid2"><div><label class="l">${T('Hedef','Goal')}</label><input data-gk="${key}" data-i="${i}" data-f="text" value="${esc(g.text)}" ${SELF?'disabled':''}></div><div><label class="l">${T('Ölçüt / hedef değer','Measure / target value')}</label><input data-gk="${key}" data-i="${i}" data-f="measure" value="${esc(g.measure)}" ${SELF?'disabled':''}></div>
+ <div><label class="l">${T('Ağırlık %','Weight %')}</label><input type="number" inputmode="numeric" min="0" max="100" data-gk="${key}" data-i="${i}" data-f="weight" value="${esc(g.weight)}" ${SELF?'disabled':''}></div>${res?`<div><label class="l">${T('Gerçekleşen','Actual result')}</label><input data-gk="${key}" data-i="${i}" data-f="result" value="${esc(g.result)}"></div>`:''}</div>
+ ${res?scBtns('g'+i,T('Hedef ','Goal ')+(i+1),g.score):''}${SELF?'':`<button class="btn s d" data-del="${key}" data-i="${i}" style="margin-top:8px">${T('Hedefi sil','Delete goal')}</button>`}</div>`).join('')+(SELF?'':`<div class="row" style="margin-top:10px"><button class="btn s" data-add="${key}">${T('+ Hedef ekle','+ Add goal')}</button><span class="hint" id="ws_${key}"></span></div>`)}
+function bar(){const b=$('#bar');if(F.done||!type()){b.style.display='none';return}b.style.display='flex';
+ const r=compute(),bd=band(r.total),C=crit();const n=Object.keys(F.scores).length,c=Object.keys(F.credoScores).length;
+ b.innerHTML=SHORT()?`<span>Credo: <b>${c}/4</b> ${T('puanlandı','rated')}</span>`:`<span>${T('Puanlanan','Rated')}: <b>${n}/${C.length}</b> · Credo <b>${c}/4</b></span>${SELF?'':`<span>${T('Genel puan','Overall score')}: <b>${f2(r.total)}</b></span>${bd?`<span class="tag ${bd[1]}">${tx(bd[0])}${r.capped?T(' (Credo kuralı)',' (Credo rule)'):''}</span>`:''}`}`;
+ ['goals','nextGoals'].forEach(k=>{const el=$('#ws_'+k);if(el){const W=F[k].reduce((a,g)=>a+(+g.weight||0),0);el.innerHTML=F[k].length?`${T('Ağırlık toplamı','Total weight')}: <b style="color:${W===100?'var(--ok)':'var(--warn)'}">%${W}</b>`:''}})}
+function bind(){const A=$('#app');
+ A.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g){const g=b.dataset.g,n=b.dataset.n,v=+b.dataset.v;
+   if(g==='s')F.scores[n]=v;else if(g==='c')F.credoScores[n]=v;else F.goals[+g.slice(1)].score=v;
+   b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});b.closest('.crit,.goal')?.classList.remove('miss');saveDraft();bar()}
+  else if(b.dataset.add){F[b.dataset.add].push({text:'',measure:'',weight:'',result:'',score:''});saveDraft();render()}
+  else if(b.dataset.del){F[b.dataset.del].splice(+b.dataset.i,1);saveDraft();render()}
+  else if(b.id==='finish')finish();else if(b.id==='print')window.print()};
+ A.oninput=e=>{const x=e.target,d=x.dataset;
+  if(x.id==='w_n')F.who.n=x.value;else if(x.id==='w_t')F.who.t=x.value;else if(x.id==='w_ev')F.ev=x.value;
+  else if(d.c==='s'){F.comments[d.n]=x.value}else if(d.c==='c'){F.credoComments[d.n]=x.value;x.classList.remove('need')}
+  else if(d.gk){F[d.gk][+d.i][d.f]=x.value;if(d.f==='weight')bar()}
+  else if(d.q)F.answers[d.q]=x.value;else if(x.id==='v_st')F.strengths=x.value;else if(x.id==='v_im')F.improve=x.value;else if(x.id==='v_to')F.trainingOther=x.value;
+  saveDraft()};
+ A.onchange=e=>{const x=e.target;
+  if(x.id==='w_y'){F.who.y=x.value;saveDraft();render()}else if(x.id==='w_d'){F.who.d=x.value;saveDraft()}
+  else if(x.dataset.tr!=null){F.trainings=TRAININGS.filter((t,i)=>A.querySelector(`[data-tr="${i}"]`).checked);saveDraft()}
+  else if(x.name==='dc'){F.decision=x.value;saveDraft()}}}
+
+/* ===== Bitir ===== */
+function finish(){const E=[],C=crit();document.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));
+ const mark=id=>{const el=document.getElementById(id);if(el)el.classList.add('miss')};
+ if(!F.who.n.trim())E.push(T('Ad soyad yazılmadı.','Name is missing.'));
+ if(!SELF&&!F.ev.trim())E.push(T('Değerlendiren yönetici adı yazılmadı.','Evaluating manager name is missing.'));
+ if(!SHORT()){const m=C.filter(([n])=>!F.scores[n]);if(m.length){E.push(m.length+T(' kriter puanlanmadı.',' criteria not rated.'));m.forEach(([n])=>mark('c_'+n))}}
+ const mc=CREDO_P.filter(([n])=>!F.credoScores[n]);if(mc.length){E.push(mc.length+T(' Credo değeri puanlanmadı.',' Credo values not rated.'));mc.forEach(([n])=>mark('r_'+n))}
+ if(!SELF){const ne=CREDO_P.filter(([n])=>[1,5].includes(+F.credoScores[n])&&!(F.credoComments[n]||'').trim());if(ne.length){E.push(T('1 veya 5 verilen Credo değerleri için örnek yazın: ','Write an example for Credo values rated 1 or 5: ')+ne.map(x=>tx(x[0])).join(', ')+'.');ne.forEach(([n])=>{const i=document.querySelector(`input[data-c="c"][data-n="${CSS.escape(n)}"]`);if(i)i.classList.add('need')})}
+  if(!F.decision)E.push(T('Karar / öneri seçilmedi.','No decision / recommendation selected.'));
+  const gs=F.goals.filter(g=>g.text.trim());if(hasGoals()&&gs.length){const W=gs.reduce((a,g)=>a+(+g.weight||0),0);if(W!==100)E.push(T('Hedef ağırlıklarının toplamı %100 olmalı (şu an %'+W+').','Goal weights must add up to 100% (currently '+W+'%).'))}}
+ else if(!(F.answers.iyi||'').trim())E.push(T('"En iyi yaptığım iş" sorusunu cevaplayın.','Please answer the "work I did best" question.'));
+ $('#errs').innerHTML=E.map(x=>`<li>${esc(x)}</li>`).join('');
+ if(E.length){const f=document.querySelector('.miss');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
+ F.done=true;F.date=today();saveDraft();render();window.scrollTo(0,0)}
+function payload(){const r=compute();return{app:'valmed-perf-form',v:1,r:SELF?'oz':'yonetici',k:L.k,p:L.p||'',pl:L.pl||'',
+ e:{id:L.e?L.e.id:'',n:F.who.n.trim(),t:F.who.t,d:F.who.d,y:type()},ev:SELF?'':F.ev.trim(),date:F.date,
+ scores:F.scores,comments:F.comments,credoScores:F.credoScores,credoComments:F.credoComments,
+ goals:hasGoals()?F.goals.filter(g=>(g.text||'').trim()||+g.score):[],nextGoals:SELF?[]:F.nextGoals.filter(g=>(g.text||'').trim()),
+ strengths:F.strengths,improve:F.improve,trainings:F.trainings,trainingOther:F.trainingOther,decision:SELF?'':F.decision,answers:SELF?F.answers:{},score:SELF?null:r.total}}
+function renderDone(){$('#bar').style.display='none';const P=payload(),code='VPF1.'+enc(P),hr=tx(L.hr||'İnsan Kaynakları');
+ const fname=`performans-${SELF?'oz':'yonetici'}-${P.e.n.toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşöçı]+/g,'-')}-${P.date}.json`;
+ const r=compute(),bd=band(r.total);
+ $('#app').innerHTML=`<div class="card"><h2>${T('Form tamamlandı','Form completed')}</h2><p>${T(`Son adım: aşağıdaki kodu <b>${esc(hr)}</b> birimine gönderin. Kod gönderilmeden değerlendirme İK'ya ulaşmaz.`,`Last step: send the code below to <b>${esc(hr)}</b>. HR does not receive the assessment until the code is sent.`)}</p>
+ ${SELF?'':`<p>${T('Genel puan','Overall score')}: <span class="big">${f2(r.total)}</span> ${bd?`<span class="tag ${bd[1]}">${tx(bd[0])}</span>`:''}</p>`}
+ <div class="code" id="code">${esc(code)}</div>
+ <div class="row" style="margin-top:12px"><button class="btn p" id="cp">${T('Kodu kopyala','Copy code')}</button><button class="btn" id="dl">${T('Dosya olarak indir','Download as file')}</button><button class="btn" id="pr">${T('Yazdır','Print')}</button></div>
+ <p class="hint" id="msg" aria-live="polite"></p>
+ ${T(`<ol class="hint" style="padding-left:18px"><li><b>Kodu kopyala</b>ya basın.</li><li>WhatsApp veya e-postada İK'ya yazdığınız mesaja yapıştırıp gönderin.</li><li>Kopyalama çalışmazsa <b>Dosya olarak indir</b>e basın ve dosyayı e-postaya ekleyin.</li></ol>`,`<ol class="hint" style="padding-left:18px"><li>Press <b>Copy code</b>.</li><li>Paste it into a WhatsApp message or e-mail to HR and send it.</li><li>If copying does not work, press <b>Download as file</b> and attach the file to an e-mail.</li></ol>`)}</div>
+ <div class="card noprint"><button class="btn s" id="back">${T('Formu düzeltmek için geri dön','Go back to edit the form')}</button> <button class="btn s d" id="clr">${T('Bu cihazdaki taslağı sil','Delete the draft on this device')}</button></div>`;
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#msg').textContent=T('Kopyalandı. Şimdi mesaja yapıştırın.','Copied. Now paste it into your message.')}catch(e){const s=getSelection(),rg=document.createRange();rg.selectNodeContents($('#code'));s.removeAllRanges();s.addRange(rg);$('#msg').textContent=T('Otomatik kopyalanamadı; kod seçildi, Ctrl+C ile kopyalayın.','Could not copy automatically; the code is selected, press Ctrl+C.')}};
+ $('#dl').onclick=()=>{try{const b=new Blob([JSON.stringify(P)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();a.remove();$('#msg').textContent=T('Dosya indirildi: ','File downloaded: ')+fname}catch(e){$('#msg').textContent=T('İndirme yapılamadı; kodu kopyalayın.','Download failed; please copy the code.')}};
+ $('#pr').onclick=()=>window.print();
+ $('#back').onclick=()=>{F.done=false;saveDraft();render()};
+ $('#clr').onclick=()=>{try{localStorage.removeItem(DKEY)}catch(e){}$('#msg').textContent=T('Taslak silindi. Kod yukarıda duruyor.','Draft deleted. The code is still shown above.')}}
+render();
+}
+</script>
+</body>
+</html>
